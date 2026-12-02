@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}{{ story.title }}{% endblock %}
+{% block content %}
+<article class="story-page">
+  <p class="crumb"><a href="{% url 'stories' %}">قصه‌ها</a> › {{ story.genre_label }}</p>
+  <h1>{{ story.genre_emoji }} {{ story.title }}</h1>
+  <p class="meta dim">{{ story.genre_label }} · {{ tone_label }} · گوینده: {{ voice_label }}{% if story.source == 'ai' %} · نوشته‌شده با هوش مصنوعی{% endif %}</p>
+
+  <section id="player" class="card player" data-tone="{{ story.tone }}">
+    <h2>🎧 گوش بده</h2>
+    {% if story.audio %}
+      <audio id="narr-audio" controls preload="none" src="{% url 'story_audio' story.pk %}"></audio>
+    {% else %}
+      <button id="btn-speak" class="btn" type="button">▶ خواندن قصه با صدای مرورگر</button>
+      <p id="speak-note" class="dim small"></p>
+    {% endif %}
+
+    {% if song_lines %}
+      <hr>
+      <h2>🎵 {{ story.song_title|default:"آواز قصه" }}</h2>
+      {% if story.song_audio %}<audio id="song-vocal" preload="none" src="{% url 'song_audio' story.pk %}"></audio>{% endif %}
+      <audio id="song-music" preload="none" loop src="{% url 'music_file' story.tone %}"></audio>
+      <button id="btn-song" class="btn ghost" type="button">🎵 پخش آواز با موسیقی</button>
+      <ol class="lyrics" id="lyrics">
+        {% for line in song_lines %}<li>{{ line }}</li>{% endfor %}
+      </ol>
+    {% endif %}
+    {% if story.audio_note %}<p class="dim small">{{ story.audio_note }}</p>{% endif %}
+  </section>
+
+  <section class="text" id="story-text">
+    {% for p in paragraphs %}<p>{{ p }}</p>{% endfor %}
+  </section>
+</article>
+{% endblock %}
+{% block scripts %}
+{% load static %}
+<script src="{% static 'js/player.js' %}" defer></script>
+{% endblock %}

@@ -1,0 +1,6 @@
+<a class="card story" href="{% url 'story' s.pk %}">
+  <span class="emoji">{{ s.genre_emoji }}</span>
+  <h3>{{ s.title }}</h3>
+  <p class="meta">{{ s.genre_label }}{% if s.song_lyrics %} · 🎵 آواز{% endif %}</p>
+  <p class="meta dim">{{ s.created_at|timesince }} پیش</p>
+</a>

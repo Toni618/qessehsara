@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}ثبت‌نام{% endblock %}
+{% block content %}
+<section class="card auth">
+  <h1>ثبت‌نام</h1>
+  <p class="dim">بعد از ثبت‌نام، یک کد ۶ رقمی به ایمیل شما می‌آید.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "_form.html" %}
+    <button class="btn wide" type="submit">ثبت‌نام و دریافت کد</button>
+  </form>
+  <p class="dim center">حساب دارید؟ <a href="{% url 'login' %}">ورود</a></p>
+</section>
+{% endblock %}

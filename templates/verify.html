@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}تأیید ایمیل{% endblock %}
+{% block content %}
+<section class="card auth">
+  <h1>کد تأیید</h1>
+  <p class="dim">کد ۶ رقمی به <bdi dir="ltr">{{ email }}</bdi> ارسال شد. تا ۱۰ دقیقه معتبر است.</p>
+  <form method="post" novalidate>
+    {% csrf_token %}
+    {% include "_form.html" %}
+    <button class="btn wide" type="submit">تأیید</button>
+  </form>
+  <form method="post" action="{% url 'resend_otp' %}" class="resend">
+    {% csrf_token %}
+    <button class="link" type="submit">ارسال دوباره‌ی کد{% if wait %} ({{ wait }} ثانیه صبر کنید){% endif %}</button>
+  </form>
+</section>
+{% endblock %}

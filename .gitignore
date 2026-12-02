@@ -1,0 +1,17 @@
+__pycache__/
+*.pyc
+db.sqlite3
+db.sqlite3-*
+media/
+staticfiles/
+.secret_key
+.env
+ADMIN_LOGIN.txt
+
+.env
+.secret_key
+ADMIN_LOGIN.txt
+db.sqlite3
+.venv/
+__pycache__/
+*.pyc

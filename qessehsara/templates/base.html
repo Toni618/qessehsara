@@ -1,0 +1,47 @@
+{% load static %}<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#14122b">
+  <title>{% block title %}قصه‌سرا{% endblock %} | قصه‌سرا</title>
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body{% block bodyattrs %}{% endblock %}>
+  <header class="top">
+    <div class="bar">
+      <a class="brand" href="{% url 'home' %}"><span class="moon">☾</span> قصه‌سرا</a>
+      <nav>
+        <a href="{% url 'stories' %}">قصه‌ها</a>
+        {% if user.is_authenticated %}
+          {% if user.is_staff %}<a href="{% url 'panel' %}">پنل ساخت قصه</a>{% endif %}
+          <span class="hello">{{ user.username }}</span>
+          <form method="post" action="{% url 'logout' %}" class="inline">
+            {% csrf_token %}<button class="link" type="submit">خروج</button>
+          </form>
+        {% else %}
+          <a href="{% url 'login' %}">ورود</a>
+          <a class="btn small" href="{% url 'register' %}">ثبت‌نام</a>
+        {% endif %}
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    {% if messages %}
+      <ul class="msgs">
+        {% for m in messages %}<li class="msg {{ m.tags }}">{{ m }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="foot">
+    <p>قصه‌هایی از سرزمین ما، با صدایی گرم برای شب‌های شما ✨</p>
+    <p class="gh">GitHub: <a href="https://github.com/toni618" target="_blank" rel="noopener noreferrer" dir="ltr">toni618</a></p>
+  </footer>
+
+  <script src="{% static 'js/app.js' %}" defer></script>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

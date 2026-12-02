@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}پنل ساخت قصه{% endblock %}
+{% block bodyattrs %} data-busy="{% if busy %}1{% else %}0{% endif %}"{% endblock %}
+{% block content %}
+<h1>پنل ساخت قصه</h1>
+<p class="ai-status {% if ai_on %}on{% endif %}">{{ ai_status }}</p>
+
+<section class="card">
+  <h2>یک قصه‌ی تازه سفارش بده</h2>
+  <p class="dim">فقط گزینه‌ها را انتخاب کن؛ هوش مصنوعی قصه (و آواز) را می‌نویسد، صدا را می‌سازد و روی سایت منتشر می‌کند.</p>
+  <form method="post" action="{% url 'panel_generate' %}" class="gen">
+    {% csrf_token %}
+    <div class="two">{% include "_form.html" %}</div>
+    <button class="btn wide" type="submit">✨ بساز و منتشر کن</button>
+  </form>
+</section>
+
+<section id="stories" class="card">
+  <h2>قصه‌های ساخته‌شده</h2>
+  {% if stories %}
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th>عنوان</th><th>ژانر</th><th>وضعیت</th><th>منبع</th><th></th></tr></thead>
+    <tbody>
+    {% for s in stories %}
+      <tr>
+        <td>{% if s.status == 'ready' %}<a href="{% url 'story' s.pk %}">{{ s.title }}</a>{% else %}{{ s.title|default:"…" }}{% endif %}</td>
+        <td>{{ s.genre_label }}</td>
+        <td>
+          <span class="badge {{ s.status }}">{{ s.get_status_display }}</span>
+          {% if s.status == 'failed' %}<br><small class="err">{{ s.error }}</small>{% endif %}
+          {% if s.status == 'ready' and s.audio_note %}<br><small class="dim">{{ s.audio_note }}</small>{% endif %}
+        </td>
+        <td>{% if s.source == 'ai' %}هوش مصنوعی{% else %}موتور محلی{% endif %}</td>
+        <td>
+          <form method="post" action="{% url 'panel_delete' s.pk %}" class="inline">
+            {% csrf_token %}<button class="link danger" type="submit" data-confirm="این قصه حذف شود؟">حذف</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  </div>
+  {% else %}
+    <p class="dim">هنوز چیزی نساخته‌اید.</p>
+  {% endif %}
+</section>
+{% endblock %}

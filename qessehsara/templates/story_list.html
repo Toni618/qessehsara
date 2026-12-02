@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}قصه‌ها{% endblock %}
+{% block content %}
+<h1>قصه‌ها{% if genre_label %} · {{ genre_label }}{% endif %}</h1>
+<div class="chips">
+  <a class="chip{% if not genre %} on{% endif %}" href="{% url 'stories' %}">همه</a>
+  {% for key, label, emoji in genres %}
+    <a class="chip{% if genre == key %} on{% endif %}" href="{% url 'stories' %}?genre={{ key }}">{{ emoji }} {{ label }}</a>
+  {% endfor %}
+</div>
+
+{% if page.object_list %}
+  <div class="grid">{% for s in page.object_list %}{% include "_card.html" %}{% endfor %}</div>
+  {% if page.has_other_pages %}
+    <div class="pager">
+      {% if page.has_previous %}<a class="btn small ghost" href="?{% if genre %}genre={{ genre }}&amp;{% endif %}page={{ page.previous_page_number }}">قبلی</a>{% endif %}
+      <span>صفحه {{ page.number }} از {{ page.paginator.num_pages }}</span>
+      {% if page.has_next %}<a class="btn small ghost" href="?{% if genre %}genre={{ genre }}&amp;{% endif %}page={{ page.next_page_number }}">بعدی</a>{% endif %}
+    </div>
+  {% endif %}
+{% else %}
+  <div class="card empty"><p>قصه‌ای در این بخش نیست.</p></div>
+{% endif %}
+{% if not user.is_authenticated and page.object_list %}
+  <p class="dim center">برای شنیدن قصه‌ها <a href="{% url 'login' %}">وارد شوید</a> یا <a href="{% url 'register' %}">ثبت‌نام کنید</a>.</p>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="hero">
+  <h1>قصه‌سرا</h1>
+  <p class="lead">یکی بود، یکی نبود... قصه‌های ایرانی با صدایی گرم و آواز، برای شب‌های آرام شما.</p>
+  <div class="actions">
+    <a class="btn" href="{% url 'stories' %}">شنیدن قصه‌ها</a>
+    {% if not user.is_authenticated %}<a class="btn ghost" href="{% url 'register' %}">ساخت حساب</a>{% endif %}
+  </div>
+</section>
+
+<section>
+  <h2>ژانرها</h2>
+  <div class="chips">
+    {% for key, label, emoji, n in genres %}
+      <a class="chip" href="{% url 'stories' %}?genre={{ key }}">{{ emoji }} {{ label }}{% if n %} <small>{{ n }}</small>{% endif %}</a>
+    {% endfor %}
+  </div>
+</section>
+
+<section>
+  <h2>تازه‌ترین قصه‌ها</h2>
+  {% if stories %}
+    <div class="grid">{% for s in stories %}{% include "_card.html" %}{% endfor %}</div>
+  {% else %}
+    <div class="card empty">
+      <p>هنوز قصه‌ای منتشر نشده است.</p>
+      {% if user.is_staff %}<p><a class="btn small" href="{% url 'panel' %}">اولین قصه را بسازید</a></p>{% endif %}
+    </div>
+  {% endif %}
+</section>
+{% endblock %}
